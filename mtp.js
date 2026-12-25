@@ -89,6 +89,9 @@ window.MTP = (() => {
     return last_ = all.then(() => { if (me === talk) axo.classList.remove('speaking'); });
   }
   const quiet = () => last_;      // resolves when Axo has finished the line
+  // phones: the sentence has a fixed place, so a long one gets smaller letters instead of pushing the picture away
+  const slim = matchMedia('(max-aspect-ratio:12/13) and (max-width:640px)'), fitTalk = () => { const p = $('#say'), b = $('.talk'); p.style.fontSize = ''; if (!slim.matches || !document.body.classList.contains('playing')) return; let s = parseFloat(getComputedStyle(p).fontSize); while (p.offsetHeight > b.clientHeight && s > 11.5) p.style.fontSize = (s -= 0.5) + 'px'; };
+  new MutationObserver(fitTalk).observe($('#say'), { childList: true, characterData: true, subtree: true }); addEventListener('resize', fitTalk);
   let now = null; LANG.onchange(() => { if (now) $('#say').textContent = text(now); if (choosing) choosing.label(); if (sound) prefetch(); });
   let lines = []; const prefetch = async () => { for (const k of lines) await clip(k); await score(); };
   // ---- one tap answers: picture buttons below the stage, or things on the stage itself
