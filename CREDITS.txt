@@ -1,0 +1,10 @@
+Credits for the Mind Theory Playground
+
+Games, stories, characters, toys and places: made for this site.
+Places: painted by a program written for this site, inspired by real places (among them Neuschwanstein Castle, Venice, Mount Fuji, the Great Barrier Reef, Lofoten, London, Santorini, Zermatt, the Great Wall of China, Machu Picchu, the Grand Canyon, the Colosseum, Prague, the Château de Chambord, Hallstatt and Dubrovnik). No photo was used.
+People's movement: The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. BVH conversion by B. Hahne.
+Dog's walk: joint positions from https://github.com/google-research/motion_imitation, Copyright Google LLC, Apache License 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Changed: smoothed, looped and fitted to drawn animals. The cat uses the same recordings.
+Voices: computer-generated in advance with Qwen3-TTS 1.7B (VoiceDesign and Base) by the Qwen team, Alibaba Cloud (https://github.com/QwenLM/Qwen3-TTS), Apache License 2.0, run with mlx-audio (https://github.com/Blaizzy/mlx-audio). The voice was designed from a written description; it is not the voice of a real person. Changed: trimmed and levelled.
+Music while playing and at the end of each game: written for this site, played with recordings of real instruments. Piano: Salamander Grand Piano V3 by Alexander Holm (https://archive.org/details/SalamanderGrandPianoV3), CC BY 3.0. Harp, flute, violin and cello: tonejs-instruments (https://github.com/Makefully-Studios/tonejs-instruments), CC BY 3.0. Changed: tuned, shaped and mixed.
+Fonts: Andika (SIL International) and Baloo 2 (The Baloo 2 Project Authors), SIL Open Font License 1.1, see fonts/LICENSE.txt.
+The research behind each game is listed inside the game, under "For grown-ups".
