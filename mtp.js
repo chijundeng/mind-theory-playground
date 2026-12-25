@@ -5,7 +5,7 @@ window.MTP = (() => {
   const wait = (ms) => new Promise((r) => setTimeout(r, ms / RATE));
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = (t) => (t = clamp(t, 0, 1), t * t * (3 - 2 * t));
   const pick = (a) => a[Math.floor(Math.random() * a.length)], shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const pics = {}, load = (names) => Promise.all(names.map((n) => new Promise((ok, no) => { const i = new Image(); i.onload = () => { pics[n] = i; ok(); }; i.onerror = () => { $('#loud').dataset.t = 'reload'; $('#loud').textContent = LANG.T('reload'); no(new Error('Could not load ' + n)); }; i.src = 'img/' + n + '?v=4'; })));
+  const pics = {}, load = (names) => Promise.all(names.map((n) => new Promise((ok, no) => { const i = new Image(); i.onload = () => { pics[n] = i; ok(); }; i.onerror = () => { $('#loud').dataset.t = 'reload'; $('#loud').textContent = LANG.T('reload'); no(new Error('Could not load ' + n)); }; i.src = 'img/' + n + '?v=5'; })));
 
   // ---- stage: x = 0 is the middle, y runs from 0 to 900
   const cv = $('#stage'), cx = cv.getContext('2d'), view = { w: 1600, s: 1, k: 1 }, spots = new Set();
