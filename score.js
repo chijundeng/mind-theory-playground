@@ -14,5 +14,8 @@ window.SCORE = (() => {
   const total = (rounds) => { const right = rounds.filter((r) => r.ok).length, all = rounds.length, l = level(right, all); return { right, all, stars: l === 'strong' ? 3 : l === 'growing' ? 2 : 1 }; };
   const skills = (game, rounds) => GAMES[game].skills.map((id) => { const q = rounds.filter((r) => r.skill === id), right = q.filter((r) => r.ok).length; return { id, right, all: q.length, level: level(right, q.length) }; });
   const set = (part) => Object.keys(GAMES).filter((g) => (GAMES[g].world || 0) === Number(part || 0)), left = (world) => { const d = read(); return set(world).filter((g) => !d[g]?.rounds?.length); };      // games still to finish before the report opens
-  return { GAMES, set, left, read, save, clear, level, total, skills };
+  // "Start again": asks first, and only an explicit yes deletes the results
+  const again = (then) => { const d = document.querySelector('#sure'); d.querySelector('.no').onclick = () => d.close(); d.querySelector('.yes').onclick = () => { clear(); d.close(); then(); }; d.showModal(); d.querySelector('.no').focus(); };
+  const played = () => { const d = read(); return Object.keys(GAMES).filter((g) => d[g]?.rounds?.length); };
+  return { again, played, GAMES, set, left, read, save, clear, level, total, skills };
 })();

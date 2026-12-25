@@ -9,23 +9,25 @@
 <meta property="og:description" content="What went well in the games, and what to practise.">
 <link rel="icon" href="img/icon-32.png?v=3" sizes="32x32" type="image/png">
 <link rel="icon" href="img/icon.svg?v=3" type="image/svg+xml">
-<link rel="stylesheet" href="play.css?v=28">
+<link rel="stylesheet" href="play.css?v=30">
 </head>
 <body class="report" data-title="report">
 <main><nav><a href="./" data-l="./" data-t="allgames">All games</a><div class="langs" role="group" data-a="language" aria-label="Language"></div></nav>
 <h1 data-t="report">Playground report</h1>
-<div id="none"><p id="howfar"></p><p id="todo"></p><a id="nextgame" class="big" href="./"></a></div>
-<div id="body" hidden><p id="date"></p><section id="overview" aria-label="Overview"></section>
+<div id="none"><p id="howfar"></p><p id="todo"></p></div>
+<div id="body" hidden><p id="date"></p><p id="count"></p><section id="overview" aria-label="Overview"></section>
 <div class="three"><section class="g"><h2 data-t="goodat">Good at</h2><div id="good"></div></section><section class="m"><h2 data-t="growing">Growing</h2><div id="grow"></div></section><section class="w"><h2 data-t="practise">To practise</h2><div id="work"></div></section></div>
 <section id="tipbox"><h2 data-t="readwith">Read this with the result</h2><ul id="tips"></ul></section>
 <div id="games"></div>
+<section id="rest"><h2 data-t="stilltoplay">Still to play</h2><p id="left"></p></section>
 <section class="how"><h2 data-t="mean">What the words mean</h2><p><span class="lv strong" data-t="strong">Strong</span> <span data-t="m1">at least 85% of the points.</span><br><span class="lv growing" data-t="growing">Growing</span> <span data-t="m2">more than half.</span><br><span class="lv practise" data-t="practise">To practise</span> <span data-t="m3">half or fewer, which guessing can give too.</span></p><p data-t="m4">We chose these limits for the game. They do not come from testing children, so they cannot say what is usual for an age.</p></section>
 <p class="note" data-h="rnote"><strong>This is a game report, not a medical result.</strong> A low score can come from being tired, bored or new to the game, and a high score does not rule anything out. It cannot show whether a child is autistic. If you have a question about your child’s development, please talk to a doctor.</p>
-<div class="acts"><button id="print" class="big" type="button" data-t="print">Print or save as PDF</button><button id="clear" class="big plain" type="button" data-t="clear">Clear this report</button></div>
+<div class="acts"><button id="print" class="big" type="button" data-t="print">Print or save as PDF</button><button id="clear" class="big plain" type="button" data-t="startagain">Start again</button></div>
 <p class="small" data-t="stays">The report stays on this device until you clear it. It is never sent anywhere.</p></div></main>
-<script src="words.js?v=28"></script>
-<script src="lang.js?v=28"></script>
-<script src="score.js?v=28"></script>
-<script src="report.js?v=28"></script>
+<dialog id="sure" aria-labelledby="sq"><h2 id="sq" data-t="sureq">Start again from the beginning?</h2><p data-t="suretext">All finished games, points, lights and gems on this device will be deleted. This cannot be undone.</p><button class="big no" type="button" data-t="sureno">No, keep everything</button><button class="big plain yes" type="button" data-t="sureyes">Yes, delete and start again</button></dialog>
+<script src="words.js?v=30"></script>
+<script src="lang.js?v=30"></script>
+<script src="score.js?v=30"></script>
+<script src="report.js?v=30"></script>
 </body>
 </html>
