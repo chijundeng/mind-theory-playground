@@ -32,6 +32,6 @@ window.TALE = (() => {
   }
   async function run(plan, end) { const bar = pips(plan.length); for (const p of plan) await round(p, bar); clear(); MTP.finish(end); }
   const EN = ['yes1', 'yes2', 'yes3', 'watch'];
-  function open(o) { bg = o.bg; const sheets = o.actors ? ['dog-stroll', 'dog-turn', 'dog-sit', 'dog-sniff', 'dog-jump', 'cat-stroll', 'cat-turn', 'cat-sit', 'cat-sniff'].filter((s) => o.actors.some((a) => s.startsWith(a))).map((s) => s + '.webp') : []; return MTP.load([bg + '.webp', ...(o.more || []).map((n) => n + '.webp'), ...sheets]).then(() => { if (o.first) o.first(); MTP.start(paint); MTP.setup({ play: o.play, say: [...EN, ...o.say] }); }); }
+  function open(o) { bg = o.bg; const sheets = o.actors ? ['dog-stroll', 'dog-turn', 'dog-sit', 'dog-sniff', 'dog-jump', 'cat-stroll', 'cat-turn', 'cat-sit', 'cat-sniff', 'cat-roll'].filter((s) => o.actors.some((a) => s.startsWith(a))).map((s) => s + '.webp') : []; return MTP.load([bg + '.webp', ...(o.more || []).map((n) => n + '.webp'), ...sheets]).then(() => { if (o.first) o.first(); MTP.start(paint); MTP.setup({ play: o.play, say: [...EN, ...o.say] }); }); }
   return { art: art1, set bg(v) { bg = v; }, need, add, pop, drop, gone, clear, to, shake, actor, P, at, h, gap, run, round, open, ask, set extra(f) { extra = f; }, get clock() { return clock; }, set clock(v) { clock = v; }, lines: EN };
 })();

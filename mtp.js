@@ -5,7 +5,7 @@ window.MTP = (() => {
   const wait = (ms) => new Promise((r) => setTimeout(r, ms / RATE));
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = (t) => (t = clamp(t, 0, 1), t * t * (3 - 2 * t));
   const pick = (a) => a[Math.floor(Math.random() * a.length)], shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const pics = {}, load = (names) => Promise.all(names.map((n) => new Promise((ok, no) => { const i = new Image(); i.onload = () => { pics[n] = i; ok(); }; i.onerror = () => { $('#loud').dataset.t = 'reload'; $('#loud').textContent = LANG.T('reload'); no(new Error('Could not load ' + n)); }; i.src = 'img/' + n + '?v=5'; })));
+  const pics = {}, load = (names) => Promise.all(names.map((n) => new Promise((ok, no) => { const i = new Image(); i.onload = () => { pics[n] = i; ok(); }; i.onerror = () => { $('#loud').dataset.t = 'reload'; $('#loud').textContent = LANG.T('reload'); no(new Error('Could not load ' + n)); }; i.src = 'img/' + n + '?v=6'; })));
 
   // ---- stage: x = 0 is the middle, y runs from 0 to 900
   const cv = $('#stage'), cx = cv.getContext('2d'), view = { w: 1600, s: 1, k: 1 }, spots = new Set();
@@ -38,6 +38,8 @@ window.MTP = (() => {
     }
     async down(name) { const m = ART[`${this.kind}-${name}`]; this.sheet = `${this.kind}-${name}`; await tween(m.i / 30, (t) => { this.f = t * (m.i - 1); }); this.held = name; if (m.l) this.idle = 0; }
     async up() { const m = ART[`${this.kind}-${this.held}`]; if (!this.held) return; this.held = null; const a = m.i + m.l; await tween(m.o / 30, (t) => { this.f = a + t * (m.o - 1); }); this.stand(); }
+    // from sitting: a roll on the ground and back to sitting. Anything else the animal is asked to do ends it
+    async roll() { if (this.held !== 'sit') return; const s = 'cat-roll', m = ART[s]; this.sheet = s; await tween(m.n / 30, (t) => { if (this.sheet === s) this.f = Math.min(m.n - 1, t * m.n); }); if (this.sheet !== s) return; this.sheet = 'cat-sit'; this.idle = 0; this.f = ART['cat-sit'].i; }
     async play(name) { const m = ART[`${this.kind}-${name}`]; this.held = null; this.sheet = `${this.kind}-${name}`; await tween(m.n / 30, (t) => { this.f = Math.min(m.n - 1, t * m.n); }); this.stand(); }
     draw(dt) {
       if (!this.on || this.a <= 0) return; const m = ART[this.sheet]; if (this.held && m.l) { this.idle = (this.idle + dt * 30) % (2 * m.l - 2); this.f = m.i + (this.idle < m.l ? this.idle : 2 * m.l - 2 - this.idle); }
